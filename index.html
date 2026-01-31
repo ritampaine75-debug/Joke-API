@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Joker API Platform</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-50">
+    <nav class="p-5 bg-indigo-600 text-white flex justify-between">
+        <h1 class="font-bold">Joker API</h1>
+        <div class="space-x-4">
+            <a href="#docs">Docs</a>
+            <a href="admin.html" class="bg-indigo-800 px-3 py-1 rounded">Admin</a>
+        </div>
+    </nav>
+
+    <div class="max-w-xl mx-auto mt-10 p-6 bg-white shadow-xl rounded-2xl border-t-8 border-indigo-500 text-center">
+        <p id="jokeText" class="text-xl italic font-medium">Loading joke...</p>
+        <button onclick="loadJoke()" class="mt-6 bg-indigo-600 text-white px-6 py-2 rounded-full shadow-lg">Next Joke</button>
+        <div class="mt-4 text-sm text-gray-500">Total API Requests: <span id="count" class="font-bold">0</span></div>
+    </div>
+
+    <section id="docs" class="max-w-xl mx-auto mt-10 p-6 bg-gray-800 text-green-400 rounded-lg">
+        <h2 class="text-white font-bold mb-2">API Usage:</h2>
+        <code>GET https://your-site.vercel.app/api/joke</code>
+    </section>
+
+    <script>
+        async function loadJoke() {
+            const res = await fetch('/api/joke');
+            const data = await res.json();
+            document.getElementById('jokeText').innerText = `"${data.text}"`;
+            document.getElementById('count').innerText = data.clicks;
+        }
+        loadJoke();
+    </script>
+</body>
+</html>
