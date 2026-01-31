@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="p-4 bg-gray-100">
+    <div id="login" class="max-w-sm mx-auto mt-20">
+        <input id="pw" type="password" placeholder="Admin Password" class="w-full p-3 border rounded">
+        <button onclick="check()" class="w-full bg-black text-white mt-2 p-3 rounded">Login</button>
+    </div>
+
+    <div id="dash" class="hidden max-w-md mx-auto">
+        <h1 class="text-2xl font-bold mb-4">Admin Panel</h1>
+        <textarea id="jt" class="w-full p-2 border" placeholder="Write joke..."></textarea>
+        <button onclick="upload()" class="w-full bg-green-600 text-white p-2 mt-2">Upload Joke</button>
+    </div>
+
+    <script>
+        function check() {
+            if(document.getElementById('pw').value === '123') {
+                document.getElementById('login').classList.add('hidden');
+                document.getElementById('dash').classList.remove('hidden');
+            }
+        }
+        async function upload() {
+            const text = document.getElementById('jt').value;
+            await fetch('/api/add', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({ text, category: 'General' })
+            });
+            alert("Joke Live!");
+            document.getElementById('jt').value = "";
+        }
+    </script>
+</body>
+</html>
